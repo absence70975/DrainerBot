@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web3 Crypto Trading Platform</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f0f0f0; color: #333; }
+        header { background-color: #007bff; color: white; padding: 1rem; text-align: center; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 2rem; }
+        .wallet { margin: 2rem 0; }
+        button { background-color: #28a745; color: white; border: none; padding: 0.5rem 1rem; cursor: pointer; }
+        button:hover { background-color: #218838; }
+        .chart { background-color: white; padding: 1rem; margin: 1rem 0; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Welcome to Our Web3 Crypto Trading Platform</h1>
+    </header>
+    <div class="container">
+        <section class="wallet">
+            <h2>Connect Your Wallet</h2>
+            <button id="connectWallet">Connect Wallet</button>
+            <p id="walletStatus">Wallet not connected</p>
+        </section>
+        <section class="chart">
+            <h2>Trading Charts</h2>
+            <p>Charts will be displayed here (integrate with TradingView or similar)</p>
+        </section>
+        <section class="trading">
+            <h2>Trading Interface</h2>
+            <p>Buy/Sell crypto here</p>
+            <button>Buy BTC</button>
+            <button>Sell ETH</button>
+        </section>
+    </div>
+    <script>
+        document.getElementById('connectWallet').addEventListener('click', async () => {
+            if (window.ethereum) {
+                try {
+                    const accounts = await window.ethereum.request({ method: 'eth_requestAccounts' });
+                    document.getElementById('walletStatus').textContent = 'Connected: ' + accounts[0];
+                } catch (error) {
+                    console.error(error);
+                }
+            } else {
+                alert('MetaMask not detected');
+            }
+        });
+    </script>
+</body>
+</html>
